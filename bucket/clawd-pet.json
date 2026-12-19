@@ -4,10 +4,35 @@
     "homepage": "https://github.com/code-irisnk/clawd-pet",
     "license": "MIT",
     "depends": "python",
-    "url": "https://github.com/code-irisnk/clawd-pet/archive/refs/tags/v0.2.4.zip",
+    "url": "https://github.com/code-irisnk/clawd-pet/archive/refs/tags/v0.2.4.zip#/v0.2.4.archive",
     "hash": "4767e10984ba939bfdfb30b7f27bb5eede4a431ec035206a89b7e5a28cfeb898",
-    "extract_dir": "clawd-pet-0.2.4",
     "pre_install": [
+        "$archive = Join-Path $dir \"v$version.archive\"",
+        "@'",
+        "import pathlib, posixpath, stat, sys, zipfile",
+        "dest = pathlib.Path(sys.argv[1])",
+        "archive = pathlib.Path(sys.argv[2])",
+        "prefix = f'clawd-pet-{sys.argv[3]}/'",
+        "with zipfile.ZipFile(archive) as z:",
+        "    names = set(z.namelist())",
+        "    for info in z.infolist():",
+        "        if not info.filename.startswith(prefix) or info.is_dir():",
+        "            continue",
+        "        rel = info.filename[len(prefix):]",
+        "        if not rel:",
+        "            continue",
+        "        out = dest / rel",
+        "        out.parent.mkdir(parents=True, exist_ok=True)",
+        "        if stat.S_ISLNK(info.external_attr >> 16):",
+        "            link = z.read(info).decode('utf-8').strip()",
+        "            target = posixpath.normpath(posixpath.join(posixpath.dirname(info.filename), link))",
+        "            if target in names:",
+        "                out.write_bytes(z.read(target))",
+        "        else:",
+        "            out.write_bytes(z.read(info))",
+        "'@ | python - $dir $archive $version",
+        "if ($LASTEXITCODE -ne 0) { throw 'Failed to extract clawd-pet archive.' }",
+        "Remove-Item -Path $archive -Force",
         "@(",
         "    '@echo off'",
         "    'setlocal'",
@@ -22,7 +47,6 @@
         "regex": "v([\\d.]+)"
     },
     "autoupdate": {
-        "url": "https://github.com/code-irisnk/clawd-pet/archive/refs/tags/v$version.zip",
-        "extract_dir": "clawd-pet-$version"
+        "url": "https://github.com/code-irisnk/clawd-pet/archive/refs/tags/v$version.zip#/v$version.archive"
     }
 }

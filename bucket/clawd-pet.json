@@ -1,11 +1,11 @@
 {
-    "version": "0.6.0",
+    "version": "0.6.1",
     "description": "Official Clawd mascot as a terminal Tamagotchi pet",
     "homepage": "https://github.com/code-irisnk/clawd-pet",
     "license": "MIT",
     "depends": "python",
-    "url": "https://github.com/code-irisnk/clawd-pet/archive/refs/tags/v0.6.0.zip#/v0.6.0.archive",
-    "hash": "c7e8dd4b507d0ae61581354363f39fd77b015c11e26c96e53f6f60aa8a2d4587",
+    "url": "https://github.com/code-irisnk/clawd-pet/archive/refs/tags/v0.6.1.zip#/v0.6.1.archive",
+    "hash": "f6dd2a8c37b9ac6f1389d2dc7a1663f3df1cb0988a8d6340b1308cdd277d2485",
     "pre_install": [
         "$archive = Join-Path $dir \"v$version.archive\"",
         "@'",
